@@ -22,10 +22,10 @@ The [review record](REVIEW.md) describes how the model checks were separated. Le
 
 Write $n=2m+1$ in the odd case and read words from left to right.
 
-Even orders keep the tokens from 0 and 2 two steps apart forever. At odd orders put $C=BAB$. A shortest word is $C(A^{n-1}C)^{m-1}$. It resets to 0. Every reset to a particular state $y$ requires at least
+Even orders keep the tokens from 0 and 2 two steps apart forever. At odd orders put $C=BAB$. A shortest word is $C(A^{n-1}C)^{m-1}$. It resets to 0. Write $a(w)$ and $b(w)$ for the numbers of A and B presses in a word $w$. Every word resetting to state $y$ satisfies
 
 $$
- \#B\ge n-1,\qquad \#A\ge (n-1)(n-2)/2+y .
+ b(w)\ge n-1,\qquad a(w)\ge (n-1)(n-2)/2+y .
 $$
 
 Appending $y$ rotations attains both minima. Thus the minimum length with that output is $mn+y$.

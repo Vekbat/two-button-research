@@ -2,7 +2,7 @@
 
 ## 1. Statement
 
-Let $n\ge3$ and $Q=\{0,\ldots,n-1\}$. Allow the empty word, which acts as the identity. Read words from left to right, with $A(i)=(i+1)\bmod n$ and $B(i)=i-(i\bmod 2)$. A word resets if its image on $Q$ is a singleton. Write $a(w),b(w)$ for its letter counts.
+Let $n\ge3$ and $Q=\lbrace 0,\ldots,n-1\rbrace$. Allow the empty word, which acts as the identity. Read words from left to right, with $A(i)=(i+1)\bmod n$ and $B(i)=i-(i\bmod 2)$. A word resets if its image on $Q$ is a singleton. Write $a(w),b(w)$ for its letter counts.
 
 **Theorem.** For even $n$ there is no reset word. For odd $n=2m+1$ every reset word satisfies
 
@@ -32,7 +32,7 @@ There are $2m=n-1$ letters $B$ and $m+(m-1)(n-1)=(m-1)n+1$ letters $A$. Their su
 
 ## 4. Full inverse images
 
-For a word resetting to any $y$, begin at $\{y\}$ and process letters in reverse order, replacing $S$ by $f^{-1}S=\{x:f(x)\in S\}$. This is the fiber of $y$ under the suffix processed so far, by composition. The final set is $Q$. The empty set remains empty and $Q$ remains full, so no empty set occurs and we may stop at the first full set. Any unprocessed letters contribute nonnegative costs.
+For a word resetting to any $y$, begin at $\lbrace y\rbrace$ and process letters in reverse order, replacing $S$ by $f^{-1}S=\lbrace x:f(x)\in S\rbrace$. This is the fiber of $y$ under the suffix processed so far, by composition. The final set is $Q$. The empty set remains empty and $Q$ remains full, so no empty set occurs and we may stop at the first full set. Any unprocessed letters contribute nonnegative costs.
 
 Write $[L,R)_n$ for the residues of the integers $L,\ldots,R-1$, with $0\le R-L\le n$. Its size is $k=R-L$, even when the two boundary residues agree. Let $\bar t$ be the least nonnegative residue of $t$ modulo $n$ and let $e(t)=\bar t\bmod 2$. Parity is always taken **after** reduction. We have
 
@@ -50,11 +50,11 @@ $$
 
 For $x<t$ this fails on both sides, for $x>t$ it holds on both, and at $x=t$ it holds exactly when $e(t)=0$. Apply this twice to each translate $[L+qn,R+qn)$, $q\in\mathbb Z$. Since $e$ is $n$-periodic, the resulting intervals are exactly the translates of the claimed interval. The map $t\mapsto t+e(t)$ is nondecreasing and commutes with translation by $n$, so the new length lies in $[0,n]$. This also proves closure at length 0 or $n$. Induction from $[y,y+1)_n$ now proves the interval representation.
 
-In particular $A^{-1}$ preserves size and $B^{-1}$ changes it by $e(R)-e(L)\in\{-1,0,1\}$. Growth from 1 to $n$ costs at least $n-1$ letters $B$, even allowing contractions.
+In particular $A^{-1}$ preserves size and $B^{-1}$ changes it by $e(R)-e(L)\in\lbrace -1,0,1\rbrace$. Growth from 1 to $n$ costs at least $n-1$ letters $B$, even allowing contractions.
 
 ## 5. The rotation cost
 
-Write $p=n-1$. Every $B$-preimage is a union of pairs $\{2i,2i+1\}$ for $0\le i<m$, possibly together with $\{p\}$. Its size is odd exactly when it contains $p$. Also $p\in B^{-1}S$ exactly when $p\in S$, since $B(p)=p$.
+Write $p=n-1$. Every $B$-preimage is a union of pairs $\lbrace 2i,2i+1\rbrace$ for $0\le i<m$, possibly together with $\lbrace p\rbrace$. Its size is odd exactly when it contains $p$. Also $p\in B^{-1}S$ exactly when $p\in S$, since $B(p)=p$.
 
 For $2\le k\le n$ let $t_k$ be the first time the reverse set has size $k$. Since upward steps are at most one, these times exist, are strictly increasing, and each is a $B^{-1}$ step. In particular, at $t_{2j}$ the set omits $p$ and at $t_{2j+1}$ it contains $p$, for every $1\le j\le m$. The $m$ disjoint step ranges $(t_{2j},t_{2j+1}]$ must each include an entry of $p$. This holds even if size drops in between, and includes the final step to size $n$.
 
@@ -89,8 +89,8 @@ Indeed equality forces $y=0$ and every inverse $B$ to grow the arc by one. There
 $$
  x_r\in
  \begin{cases}
- \{0,2,\ldots,n-r-2\}, &r\text{ odd},\\
- \{n-r+1,n-r+3,\ldots,n-1\}, &r\text{ even}.
+ \lbrace 0,2,\ldots,n-r-2\rbrace, &r\text{ odd},\\
+ \lbrace n-r+1,n-r+3,\ldots,n-1\rbrace, &r\text{ even}.
  \end{cases}
 $$
 
@@ -121,14 +121,14 @@ This derivation uses forward images. It was obtained independently in the blind 
 
 Write $q=m+1$, so $n=2q-1$. Delete initial and final rotations from a reset word, reduce the remaining runs of $A$ modulo $n$, and coalesce consecutive $B$ letters. These operations preserve resetting and increase neither count. Initial rotations permute $Q$, final rotations preserve image size, $A^n$ is the identity and $B^2=B$. A reset must use $B$. Thus the shortened word has the form $B(A^{k_1}B)\cdots(A^{k_t}B)$ with $1\le k_i\le n-1$.
 
-After each $B$ identify state $2x$ with $x\in\{0,\ldots,q-1\}$. The initial $B$ gives the whole smaller set. There, let $u$ add one modulo $q$ and $v$ send $q-1$ to 0 while fixing all other states. The segment $A^kB$ acts as follows.
+After each $B$ identify state $2x$ with $x\in\lbrace 0,\ldots,q-1\rbrace$. The initial $B$ gives the whole smaller set. There, let $u$ add one modulo $q$ and $v$ send $q-1$ to 0 while fixing all other states. The segment $A^kB$ acts as follows.
 
 | Gap | Induced action on $x$ | Word on the smaller set |
 |---|---|---|
 | $k=2d$, $1\le d\le q-1$ | $(x+d)\bmod q$ | $u^d$ |
 | $k=2d+1$, $0\le d\le q-2$ | $(x+d)\bmod(q-1)$ | $v(uv)^d$ |
 
-For the first line, $2(x+d)$ either stays even or wraps once to $2(x+d-q)+1$, which rounds down. For the second, $2(x+d)+1$ either rounds down before any wrap or wraps once to $2(x+d-q+1)$. On $\{0,\ldots,q-2\}$, $uv$ adds one modulo $q-1$. These statements include $q=2$.
+For the first line, $2(x+d)$ either stays even or wraps once to $2(x+d-q)+1$, which rounds down. For the second, $2(x+d)+1$ either rounds down before any wrap or wraps once to $2(x+d-q+1)$. On $\lbrace 0,\ldots,q-2\rbrace$, $uv$ adds one modulo $q-1$. These statements include $q=2$.
 
 Let $r,p$ count the even and odd gaps respectively, and put $\alpha=\sum d$. The smaller word resets and uses $\alpha$ rotations. The shortened original word has exactly $2\alpha+p$ letters $A$ and $1+r+p$ letters $B$. An even gap is a permutation. An odd gap identifies only 0 and $q-1$ and its image excludes $q-1$. Thus at least $q-1$ odd gaps must reduce size, and two such reductions must have an even gap between them. Hence $p\ge q-1$ and $r\ge q-2$.
 
@@ -143,9 +143,9 @@ The public August announcement describes a potential but omits its formula. Here
 For a nonempty arc $S$ of size $k$ and normalized left endpoint $\ell$, let $h$ be the least nonnegative integer such that $k\le 2h+2$ and equality implies $\ell+k<n$. Equivalently
 
 $$
- h=\lfloor(k-1)/2\rfloor+\mathbf{1}_{\{k\ {\rm even},\ \ell+k\ge n\}}.
+ h=\lfloor(k-1)/2\rfloor+\mathbf{1}_{\lbrace k\ {\rm even},\ \ell+k\ge n\rbrace}.
 $$
 
 Put $D=nh-\ell+k-1$ and assign to the complement $T=Q\setminus S$ the value $P(T)=\max(0,mn-D)$. At $k=n$ one has $h=m$, hence $P(\varnothing)=0$ regardless of representation. Define $P(Q)=mn+n$ for $S=\varnothing$.
 
-Under a backward step with nonempty result, the size-ceiling argument of Section 5 works starting with $c=h$. Thus $h'$ is at most $h$ plus one for a crossing and at most $h$ otherwise. In a rotation $\ell'=\ell-1+n\mathbf 1_{\rm crossing}$ and $k'=k$. In a compression $\ell'\ge\ell$ and $k'\le k+1$. Consequently $D'\le D+1$ and $P(T')\ge P(T)-1$. Taking preimages commutes with complementation. Steps to $S=\varnothing$ also obey the inequality because $D\ge-(n-1)$ for nonempty $S$, and the empty fiber is absorbing. From a singleton $S=\{y\}$ the complement starts at $mn+y$. Its arrival at the empty complement costs at least that many steps.
+Under a backward step with nonempty result, the size-ceiling argument of Section 5 works starting with $c=h$. Thus $h'$ is at most $h$ plus one for a crossing and at most $h$ otherwise. In a rotation $\ell'=\ell-1+n\mathbf 1_{\rm crossing}$ and $k'=k$. In a compression $\ell'\ge\ell$ and $k'\le k+1$. Consequently $D'\le D+1$ and $P(T')\ge P(T)-1$. Taking preimages commutes with complementation. Steps to $S=\varnothing$ also obey the inequality because $D\ge-(n-1)$ for nonempty $S$, and the empty fiber is absorbing. From a singleton $S=\lbrace y\rbrace$ the complement starts at $mn+y$. Its arrival at the empty complement costs at least that many steps.
