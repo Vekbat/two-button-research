@@ -1,0 +1,7 @@
+fixed_target_checks 7800
+partial_checks 7800
+arc_transitions 358900
+reduced_block_checks 88400
+tuple_words_replayed 15018
+canonical_starts 2600
+All refinement checks passed.

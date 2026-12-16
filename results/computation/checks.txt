@@ -1,0 +1,14 @@
+Python 3.10.1
+test_enumerate_words (__main__.Searches) ... ok
+test_forward_backward_counts (__main__.Searches) ... ok
+test_inverse_masks (__main__.Searches) ... ok
+test_replay (__main__.Searches) ... ok
+test_weighted_vs_forward_dijkstra (__main__.Searches) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.821s
+
+OK
+220 searches, 161 witnesses, 7943 individual starts checked
+Discrepancies: []
+Two complete runs agree on all fields except timing, which is excluded from comparison.

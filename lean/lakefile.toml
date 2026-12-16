@@ -1,0 +1,6 @@
+name = "two_button"
+version = "1.0.0"
+defaultTargets = ["TwoButton"]
+
+[[lean_lib]]
+name = "TwoButton"

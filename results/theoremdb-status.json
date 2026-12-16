@@ -1,0 +1,80 @@
+{
+  "retrieved_utc": "2026-12-16T18:35:22.242396+00:00",
+  "scope": "Selected public fields and SHA-256 of the response bodies at retrieval. Remote records can change.",
+  "records": [
+    {
+      "url": "https://api.theoremdb.org/v1/statements/P2560?view=full",
+      "sha256": "52924643b30803c1d65b4f3878b1b884acbee610b279e689e9af6db0ab7b48e5",
+      "problem_number": 2560,
+      "proof_ids": [],
+      "resolution_results": [],
+      "status_badges": {
+        "publication": {
+          "state": "published",
+          "label": "Published statement",
+          "source": "publication_authority"
+        },
+        "resolution": {
+          "state": "open",
+          "label": "Open conjecture",
+          "source": "legacy_record"
+        }
+      },
+      "snapshot_at": "2026-12-16T18:35:22+00:00",
+      "novelty_status": "unverified"
+    },
+    {
+      "url": "https://api.theoremdb.org/v1/research/objects/R5993",
+      "sha256": "ee4bbda750ef08ac3e90e240137cdb1b43881c6120660bcfafd02a4a4fb0de7c",
+      "record_ref": "R5993",
+      "created_at": "2026-08-19T09:03:17+00:00",
+      "status": "completed",
+      "evidence_grade": "self_reported",
+      "workflow": {
+        "packet_review": {
+          "state": "not_found"
+        }
+      },
+      "reproduction": {
+        "schema": "theoremdb-reproduction-v1",
+        "kind": "attempt",
+        "readiness": "unavailable",
+        "missing": [
+          "source",
+          "command",
+          "runtime",
+          "expected_output"
+        ]
+      },
+      "reported_claim_ids": [
+        "tdbr1:0421f90f0cebeeca5794d6de29e4d0cf15e416dd52eaad2813b71deebda82d52"
+      ],
+      "id": "tdbr1:36ae8a1847fcc53a219449f9765cc659e23905ebdee9ca2a6cba55f6da3b6ae0"
+    },
+    {
+      "url": "https://api.theoremdb.org/v1/research/objects/R5994",
+      "sha256": "dd57c656572560c0058a9004cd8dc0e22275b926e5a52963c5a842753d235eb4",
+      "record_ref": "R5994",
+      "created_at": "2026-08-19T09:03:18+00:00",
+      "status": "proposed",
+      "evidence_grade": "self_reported",
+      "workflow": {
+        "packet_review": {
+          "state": "not_found"
+        }
+      },
+      "reproduction": {
+        "schema": "theoremdb-reproduction-v1",
+        "kind": "claim",
+        "readiness": "unavailable",
+        "missing": [
+          "source",
+          "command",
+          "runtime",
+          "expected_output"
+        ]
+      },
+      "id": "tdbr1:0421f90f0cebeeca5794d6de29e4d0cf15e416dd52eaad2813b71deebda82d52"
+    }
+  ]
+}

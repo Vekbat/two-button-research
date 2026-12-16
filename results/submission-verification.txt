@@ -1,0 +1,16 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+9105217370c07f272260f41112ea67c412486dc4bc672e40a32adb8ff519d729  Submission.lean
+cyclicPairCompressionResetThreshold (n : Nat) (hn : 3 ≤ n) :
+  (fun reset =>
+      ((∃ w, reset w) ↔ n % 2 = 1) ∧
+        (n % 2 = 1 →
+          (∃ w, reset w ∧ w.length = n * (n - 1) / 2) ∧ ∀ (w : List Bool), reset w → n * (n - 1) / 2 ≤ w.length))
+    fun w => ∃ y, ∀ (x : Nat), x < n → List.foldl (fun z a => if a = true then (z + 1) % n else z - z % 2) x w = y
+'cyclicPairCompressionResetThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.two_button_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.target_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Excluded nonlogical declaration TwoButton.run._unsafe_rec
+Excluded nonlogical declaration _private.Submission.0.TwoButton.blocks._unsafe_rec
+Found 234 declarations to replay (186 theorems).
+Kernel replay against Std succeeded for 234 declarations (186 theorems).
+Excluded unsafe/partial compiler declarations: 2. Project axioms: 0.

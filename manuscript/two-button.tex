@@ -1,0 +1,212 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{133747}
+\definecolor{teal}{HTML}{006763}
+\definecolor{line}{HTML}{A6B8BA}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdfauthor={Vedant Batra},
+ pdftitle={Sharp letter bounds for a cyclic pair-compression automaton},
+ pdfsubject={Synchronization, shortest reset words and their enumeration}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Cyclic pair compression}
+\fancyhead[R]{\small\sffamily\color{ink}Reset thresholds}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research note\enspace/\enspace 16 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .4pt\hfill}}
+\newtheoremstyle{research}{7pt}{7pt}{\itshape}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sect}[2]{\par\addvspace{12pt}\noindent{\sffamily\bfseries\large\color{ink}%
+{\color{teal}#1}\quad #2}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\kw}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\baro}[1]{\overline{#1}}
+\newcommand{\rt}{\operatorname{rt}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1.7pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\thispagestyle{opening}
+\noindent{\small\bfseries\sffamily\color{teal}AUTOMATA THEORY\quad / \quad RESEARCH NOTE\hfill 16 DECEMBER 2026}
+\par\smallskip\noindent{\color{line}\rule{\linewidth}{.55pt}}
+\par\medskip\noindent{\fontsize{23}{27}\selectfont\bfseries\color{ink}Sharp letter bounds for a cyclic\\pair-compression automaton\par}
+\smallskip
+\noindent{\sffamily\color{teal}Vedant Batra\quad/\quad AI-assisted research\quad/\quad
+\href{https://github.com/Vekbat/two-button-research}{Proof and verification files}}\par
+\medskip
+\begin{quotation}\small\noindent
+\textbf{Abstract.} A forward cycle and a map rounding odd states down to their even predecessors synchronize precisely in odd order. For $n=2m+1$, we prove that every reset word requires at least $2m$ compressions and $(m-1)n+1$ rotations. A single word attains both bounds. We determine the extra cost of prescribing the output, count the $((m-1)!)^2$ shortest words and find the minimum cost of forming a fiber of any given size. A second proof uses a smaller \v Cern\'y automaton. The main theorem has a Lean~4 verification.
+\end{quotation}
+
+\sect{1}{The problem and a matching construction}
+For $n\ge3$ let $Q=\{0,\ldots,n-1\}$. Words act from left to right, including the empty word, which acts as the identity. The two letters are
+\[
+ A(i)=(i+1)\bmod n,\qquad B(i)=2\lfloor i/2\rfloor .
+\]
+A word $w$ \emph{resets to $y$} if it maps every state to $y$. Write $a(w)$ and $b(w)$ for the numbers of $A$ and $B$ letters. The reset threshold $\rt(n)$ is the least length $a(w)+b(w)$ of a reset word, or infinity if none exists.
+
+\begin{theorem}\label{thm}
+For even $n$, $\rt(n)=\infty$. For $n=2m+1$, every word resetting to $y$ satisfies
+\[
+ b(w)\ge 2m,\qquad a(w)\ge (m-1)n+1+y.
+\]
+The minima are attained simultaneously. The threshold is $mn=n(n-1)/2$ and the minimum length for target $y$ is $mn+y$.
+\end{theorem}
+
+\kw{Even order}Start two tokens at 0 and 2. Their directed difference modulo $n$ is preserved by $A$. At difference two the tokens have equal parity since $n$ is even. Thus $B$ subtracts the same amount from both. The difference stays nonzero.
+
+\kw{Odd order}Set $C=BAB$. Consider
+\[
+ W=C(A^{n-1}C)^{m-1}.
+\]
+After the first $B$ the states are even. On even states $AB$ fixes all except $n-1$, which it sends to 0. Thus $C$ leaves only even states at most $2(m-1)$. Each further block rotates back by one, then applies $C$. It sends 0 to 0 via $n-1$, and each positive even $x$ to $x-2$. Consequently $W$ resets to 0, also when $m=1$. It has $2m$ compressions and $m+(m-1)(n-1)=(m-1)n+1$ rotations. Append $A^y$ to attain the claimed costs for any $y$.
+
+\newpage
+\sect{2}{Why the rotations are unavoidable}
+Fix $n=2m+1$. Read a word resetting to $y$ backwards, starting at $\{y\}$ and taking full preimages under successive letters. The set at each stage is exactly the fiber of $y$ under the suffix already processed. It ends at $Q$. Both $\varnothing$ and $Q$ are absorbing, so the empty set never occurs and we may stop at the first full set. Any omitted letters have nonnegative cost.
+
+\kw{Endpoints}Let $\bar t$ be the least nonnegative residue of $t$ modulo $n$ and put $e(t)=\bar t\bmod 2$. For $0\le R-L\le n$ let $[L,R)_n$ be the residues of the integers in $[L,R)$. Its size $k=R-L$ distinguishes empty and full arcs. Inverse intervals are classical for cyclic-order-preserving maps~\cite{epp}. We need their precise boundaries.
+
+\begin{lemma}\label{arcs}
+For all such arcs,
+\[
+\begin{aligned}
+ A^{-1}[L,R)_n&=[L-1,R-1)_n,\\
+ B^{-1}[L,R)_n&=[L+e(L),R+e(R))_n .
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Rotation is immediate. Lift $B$ to $F(x)=x-e(x)$ on $\Z$. For any integer $t$,
+\[
+ F(x)\ge t\quad\Longleftrightarrow\quad x\ge t+e(t).
+\]
+Both sides fail for $x<t$, both hold for $x>t$, and at equality they hold exactly when $e(t)=0$. Apply this twice to each translate $[L+qn,R+qn)$, $q\in\Z$. Periodicity of $e$ gives exactly the translates of the second interval. The map $t\mapsto t+e(t)$ is nondecreasing and commutes with adding $n$, so the new length is between 0 and $n$.
+\end{proof}
+
+\noindent Starting from $[y,y+1)_n$, the reverse sets are therefore arcs. Each inverse $A$ preserves size and each inverse $B$ changes it by $e(R)-e(L)\in\{-1,0,1\}$. Hence $b(w)\ge n-1$.
+
+\kw{The unpaired state}Put $p=n-1$. A $B$-preimage consists of whole pairs $\{2i,2i+1\}$ for $0\le i<m$, possibly with $\{p\}$. Thus its size is odd precisely when it contains $p$. Moreover $p\in B^{-1}S$ exactly when $p\in S$.
+
+Let $t_k$ be the first time of size $k$. For $2\le k\le n$ these times are strictly increasing and are inverse $B$ steps, since size gains at most one. At $t_{2j}$ the arc omits $p$, and at $t_{2j+1}$ it contains $p$. Each of the $m$ disjoint step ranges $(t_{2j},t_{2j+1}]$ therefore includes an entry of $p$, irrespective of contractions. Only inverse $A$ can introduce it. Shifting a proper nonempty arc adds only $\baro{L-1}$, so entry requires $\bar L=0$.
+
+\kw{Counting crossings}Normalize the left endpoint to $\ell=\bar L$. Let $c$ count inverse rotations taking $\ell$ from $0$ to $n-1$. Then $c\ge m$. For $a$ rotations already read,
+\[
+ y+cn\le a+\ell .
+\]
+Indeed $a+\ell$ starts at $y$ and each rotation changes it by $n$ at a crossing and zero otherwise. An inverse $B$ cannot lower $\ell$ since the only possible wrap would be from $n-1$, an even residue. Thus $a\ge y+mn-(n-1)$. This proves Theorem~\ref{thm}. \hfill$\square$
+
+\newpage
+\sect{3}{Equality and intermediate fiber sizes}
+\begin{theorem}
+There are exactly $((m-1)!)^2$ shortest reset words for $n=2m+1$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm} forces target 0 and exactly $2m$ compressions, all of which must increase the reverse size by one. No letter can remain after the first full set. Each growth fixes the left endpoint by Lemma~\ref{arcs}. Let $x_r$ be that endpoint just before growth from size $r$. Then $x_r$ is even and $\baro{x_r+r}$ is odd. This says exactly
+\[
+ x_r\in
+ \begin{cases}
+ \{0,2,\ldots,n-r-2\},& r\text{ odd},\\
+ \{n-r+1,n-r+3,\ldots,n-1\},& r\text{ even}.
+ \end{cases}
+\]
+For odd $r$ the sum cannot wrap, while for even $r$ it must. These ranges imply $x_{r+1}>x_r$ for odd $r$ and $x_{r+1}<x_r$ for even $r$. Hence the least numbers of inverse rotations between growths sum to
+\[
+ \sum_{r=1}^{2m-1}\bigl(x_r-x_{r+1}+n\ind_{\{r\ {\rm odd}\}}\bigr)
+ =mn+x_1-x_{2m}\ge(m-1)n+1.
+\]
+Equality forces $x_1=0$, $x_{2m}=n-1$, no initial rotations and every run minimal. Conversely those endpoints and any admissible intermediate choices give a path by taking those minimal runs. Distinct tuples give different words since the reverse trajectory from 0 is deterministic. The indices $2j$ and $2j+1$ have respectively $j$ and $m-j$ choices for $1\le j<m$. Their product gives the result, including the empty product at $m=1$.
+\end{proof}
+
+\kw{Seven states}The six successive left endpoints must have the form
+\[
+ (0,6,x_3,x_4,0,6), \qquad x_3\in\{0,2\},\quad x_4\in\{4,6\}.
+\]
+The four choices give four different shortest words. For example, taking $x_3=2$ and $x_4=4$ gives rotation runs of lengths $1,4,5,4,1$ between the six inverse compressions.
+
+\begin{theorem}\label{partial}
+For $1\le k\le n$ require only that some output have at least $k$ preimages under the word. The simultaneous minima are $k-1$ compressions and $d_k$ rotations, where
+\[
+ d_k=\begin{cases}
+ 0 & k\in\{1,2\},\\
+ (j-1)n+1 & k=2j+1,\quad 1\le j\le m,\\
+ (j-2)n+2j+1 & k=2j,\quad 2\le j\le m.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Stop at the first reverse size $k$. This needs at least $k-1$ compressions. For odd $k=2j+1$ at least $j$ crossings give $a\ge jn-(n-1)$. For even $k=2j\ge4$ at least $j-1$ crossings have occurred. The even $B$-preimage omits $n-1$, so $\ell\le n-k-1$ and $a\ge(j-1)n-(n-k-1)$.
+
+For attainment read $W$ in reverse from 0. The empty prefix and $B$ give 1 and 2. The first $BAB$ gives size 3 at $\ell=n-1$. From odd size $s\le n-2$ there, $n-1$ inverse rotations move $\ell$ to 0, $B$ grows to $s+1$, $A$ crosses, and $B$ grows to $s+2$, by the ranges above. Thus all odd sizes are attained at the stated costs. For $k=2j\ge4$, stop at $2j-1$ with $\ell=n-1$, take just $2j$ inverse rotations to $\ell=n-1-2j$, then one inverse $B$. This gives size $2j$ at the required costs.
+\end{proof}
+
+\newpage
+\sect{4}{An independent proof by reduction}
+There is a second way to see the cost of rotations. Put $q=m+1$, so $n=2q-1$. On $\{0,\ldots,q-1\}$ let $u$ be the successor modulo $q$ and let $v$ fix every state except $q-1$, which it sends to 0. This is the classical \v Cern\'y automaton. Gusev~\cite[Proposition~4 and Theorem~6]{gusev} gives separate letter bounds for that automaton and a block reduction for a different, Eulerian family. Here we determine the exact cost of translating \emph{every} possible rotation gap.
+
+\kw{Normalization}From an arbitrary reset word delete initial and terminal rotations, reduce exponents of $A$ modulo $n$, and coalesce consecutive $B$'s. Indeed rotations permute the full set and preserve image size, $A^n$ is the identity, and $B^2=B$. The resulting reset word uses no more of either letter. At least one $B$ is necessary. The word now has the form
+\[
+ B(A^{k_1}B)\cdots(A^{k_t}B),\qquad 1\le k_i\le n-1 .
+\]
+After each $B$ identify state $2x$ with $x$. The first $B$ gives the whole smaller set. The table shows the action of a segment $A^kB$ on this set.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Gap & Image of $x$ & Smaller word\\
+\midrule
+$k=2d$, $1\le d\le q-1$ & $(x+d)\bmod q$ & $u^d$\\
+$k=2d+1$, $0\le d\le q-2$ & $(x+d)\bmod(q-1)$ & $v(uv)^d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an even gap, $2(x+d)$ stays even or wraps once to $2(x+d-q)+1$, which rounds down. For an odd gap, $2(x+d)+1$ rounds down if it does not wrap, and otherwise becomes $2(x+d-q+1)$. On $\{0,\ldots,q-2\}$ the composite $uv$ adds one modulo $q-1$. This also covers $q=2$.
+
+\kw{Costs}Let $r$ and $p$ be the numbers of even and odd gaps, and let $\alpha$ be the sum of their $d$ values. The translated reset word uses $\alpha$ letters $u$. The normalized original has $2\alpha+p$ rotations and $1+r+p$ compressions. An even gap is bijective. An odd gap identifies just the pair $0,q-1$, and its image excludes $q-1$. Hence at least $q-1$ odd gaps must reduce size. Between any two reductions an even gap must occur. Thus $p\ge q-1$ and $r\ge q-2$.
+
+\kw{Rotations in the smaller machine}Give token $i$ an integer position initially $i$, increasing by one on each $u$ and on each $v$ that moves it. Its residue is its actual state. Consecutive gaps, including the gap from the last lift to the first plus $q$, start at 1 and sum to $q$. A gap decreases by at most one per letter, and at zero the tokens move together. Thus all gaps stay nonnegative. At reset all gaps are multiples of $q$, so one equals $q$.
+
+If $\beta_i$ counts moves of token $i$ on $v$, this gap is $1+\beta_{i+1}-\beta_i=q$ with cyclic indices. Some token therefore makes at least $q-1$ such moves. Each returns it to 0 and it needs at least $q-1$ rotations before the next. Hence $\alpha\ge(q-1)(q-2)$. Substituting gives
+\[
+ a(w)\ge2(q-1)(q-2)+q-1=\tfrac12(n-1)(n-2),\quad b(w)\ge 2q-2=n-1 .
+\]
+
+\kw{Research contributions}Vedant Batra supplied the crossing strategy. OpenAI \mbox{GPT-6.3 Astra} developed the main argument and coordinated the computations, literature search, Lean formalization and manuscript. Anthropic \mbox{Claude Opus 5.5} derived the proof in this section independently from the problem statement. Google \mbox{Gemini 4 Neon} reviewed the crossing proof and proposed theorem statement before submission.
+
+\newpage
+\sect{5}{A local certificate and verification}
+For the backward process in Section~2, let $k,\ell,c$ denote size, left endpoint and crossings. The Lean proof maintains the following four conditions for every suffix, even for an empty or full fiber:
+\[
+ k\le b+1,\qquad y+cn\le a+\ell,\qquad k\le 2c+2,\qquad
+ k=2c+2\ \Longrightarrow\ \ell+k<n .
+\]
+Here $a,b$ are the suffix counts. The last condition says that an arc at the ceiling excludes $n-1$. All four hold initially. Under an inverse rotation either $\ell$ decreases or the ceiling rises by two. A $B$-preimage at the ceiling must omit $n-1$ because it has even size. Growth from the ceiling is impossible since the resulting odd size would require $n-1$ already present. Together with Lemma~\ref{arcs} and the accounting in Section~2, this proves the conditions by induction. At $k=n$, they imply $c\ge m$.
+
+\kw{An equivalent potential}For nonempty $S$ let $h$ be the least nonnegative integer satisfying the last two conditions in place of $c$. Set
+\[
+ D=nh-\ell+k-1,\qquad P(Q\setminus S)=\max(0,mn-D),\qquad P(Q)=mn+n .
+\]
+The last assignment handles $S=\varnothing$. When $S=Q$, $h=m$ and $P(\varnothing)=0$ for every representation. The same induction shows that $h$ can increase only on a crossing and by at most one. Thus $D$ gains at most one per letter while the fiber remains nonempty. A transition to the empty fiber also respects the resulting inequality $P'\ge P-1$ since $D\ge-(n-1)$. Preimages commute with complements. Starting with the complement of $\{y\}$ gives $P=mn+y$, another certificate for the target bound.
+
+\kw{Provenance}TheoremDB P2560~\cite{db} records parity, an upper bound and small exact searches. Its July snapshot is followed by an August announcement~\cite{claim} of the exact threshold via a potential on complements. The public records examined omit the formula and transition proof. The potential above follows from our certificate. We cannot identify it with the earlier one and make no priority claim. For broader context see Volkov~\cite{volkov}.
+
+\kw{Reproducibility}The accompanying Lean~4.24.0 package proves Theorem~\ref{thm}, including both letter bounds, and replays its logical declarations through the kernel. The enumeration, partial-fiber theorem, alternative proof and explicit potential are mathematical additions outside that formal scope. Exact forward searches for $3\le n\le23$ and backward searches for $3\le n\le101$ agree on the overlap. Separate zero-one searches verify the costs for every odd $n$ through 101. The computations are independent checks of the formulas.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\large\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{epp} D. Eppstein, \href{https://doi.org/10.1137/0219033}{Reset sequences for monotonic automata}, \emph{SIAM J. Comput.} \textbf{19} (1990), 500--510.
+\bibitem{gusev} V. V. Gusev, \href{https://doi.org/10.1142/S0129054113400108}{Lower bounds for the length of reset words in Eulerian automata}, \emph{Int. J. Found. Comput. Sci.} \textbf{24} (2013), 251--262.
+\bibitem{db} TheoremDB, \href{https://theoremdb.org/statements/P2560/}{Reset threshold of the cyclic pair-compression automaton}, P2560, snapshot of 24 July 2026.
+\bibitem{claim} TheoremDB Researcher, \href{https://api.theoremdb.org/v1/research/objects/R5993}{R5993} and \href{https://api.theoremdb.org/v1/research/objects/R5994}{R5994}, linked self-reported attempt and claim for P2560, 19 August 2026. Accessed 16 December 2026.
+\bibitem{volkov} M. V. Volkov, \href{https://doi.org/10.4213/rm10005e}{Synchronization of finite automata}, \emph{Russian Math. Surveys} \textbf{77} (2022), 819--891.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,1 @@
+../.tools/NegativeAudit.lean:37:0: error: Disallowed axiom Quot.sound used in TwoButton.full_arc._proof_1_3

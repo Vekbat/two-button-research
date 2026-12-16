@@ -1,0 +1,13 @@
+Apple silicon · local toolchains · fresh build directories · 2026-12-16
+Official release archives passed SHA-256 checks in setup-macos.sh.
+lean 10 build and source files identical
+experiments 4 build and source files identical
+manuscript 2 build and source files identical
+searches 220 rows identical after excluding elapsed time
+refinements 50 rows identical after excluding elapsed time
+Lean audit and kernel replay transcripts identical after excluding timed build lines.
+PDF page 1 matching RGB raster at 144 dpi e7b06b1619e74f903c5e19f025fedb1dc00dd3a013f4153b2039941a0a155be5
+PDF page 2 matching RGB raster at 144 dpi 17e7b909f158d50b2802251a1dace7013f6f661c222e5143bc076edc89e47d29
+PDF page 3 matching RGB raster at 144 dpi 477ca6b73263717e569195f3de27499f72519ddbe786be509e63adab01fb2b68
+PDF page 4 matching RGB raster at 144 dpi 322b475c18fc1c7580482003ce4e0cdba1262944db20a36ed18470efee42fbb6
+PDF page 5 matching RGB raster at 144 dpi 7a670eade7dca0d790fa025cf1da6677d03ff1062bf9ecd5fafd768f5e90f597

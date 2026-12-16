@@ -1,0 +1,66 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+✔ [2/6] Built TwoButton.Basic (327ms)
+✔ [3/6] Built TwoButton.Upper (1.2s)
+✔ [4/6] Built TwoButton.Lower (1.4s)
+✔ [5/6] Built TwoButton (368ms)
+Build completed successfully (6 jobs).
+def TwoButton.step : {n : Nat} → Letter → Fin n → Fin n :=
+fun {n} c x =>
+  match c with
+  | Letter.A => if h : ↑x + 1 < n then ⟨↑x + 1, h⟩ else ⟨0, ⋯⟩
+  | Letter.B => if ↑x % 2 = 1 then ⟨↑x - 1, ⋯⟩ else x
+def TwoButton.run : {n : Nat} → Word → Fin n → Fin n :=
+fun {n} w x =>
+  List.brecOn (motive := fun w => Fin n → Fin n) w
+    (fun w f x =>
+      (match (motive := (w : Word) → List.below (motive := fun w => Fin n → Fin n) w → Fin n) w with
+        | [] => fun x_1 => x
+        | c :: t => fun x_1 => x_1.1 (step c x))
+        f)
+    x
+def TwoButton.Resets : {n : Nat} → Word → Prop :=
+fun {n} w => ∃ y, ∀ (x : Fin n), run w x = y
+def TwoButton.HasThreshold : Nat → Nat → Prop :=
+fun n d => (∃ w, Resets w ∧ List.length w = d) ∧ ∀ (w : Word), Resets w → d ≤ List.length w
+two_button_reset : ∀ (n : Nat), 3 ≤ n → ((∃ w, Resets w) ↔ n % 2 = 1) ∧ (n % 2 = 1 → HasThreshold n (n * (n - 1) / 2))
+@target_bounds : ∀ {n : Nat},
+  3 ≤ n →
+    n % 2 = 1 →
+      ∀ {w : Word} {z : Fin n},
+        (∀ (x : Fin n), run w x = z) →
+          (n - 1) * (n - 2) / 2 + ↑z ≤ List.count Letter.A w ∧ n - 1 ≤ List.count Letter.B w
+@target_threshold : ∀ {n : Nat},
+  3 ≤ n →
+    n % 2 = 1 →
+      ∀ (z : Fin n),
+        (∃ w, (∀ (x : Fin n), run w x = z) ∧ List.length w = n * (n - 1) / 2 + ↑z) ∧
+          ∀ (w : Word), (∀ (x : Fin n), run w x = z) → n * (n - 1) / 2 + ↑z ≤ List.length w
+'TwoButton.run_append' depends on axioms: [propext, Quot.sound]
+'TwoButton.even_impossible' depends on axioms: [propext, Quot.sound]
+'TwoButton.odd_resets' depends on axioms: [propext, Quot.sound]
+'TwoButton.odd_length' depends on axioms: [propext, Quot.sound]
+'TwoButton.odd_count_A' depends on axioms: [propext, Quot.sound]
+'TwoButton.odd_count_B' depends on axioms: [propext, Quot.sound]
+'TwoButton.preimage_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.preimage_A_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.preimage_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.Cert.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.Cert.cross' depends on axioms: [propext, Quot.sound]
+'TwoButton.Cert.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.fiber_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.full_arc' depends on axioms: [propext, Quot.sound]
+'TwoButton.target_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.letter_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.count_letters' depends on axioms: [propext, Quot.sound]
+'TwoButton.synchronizing_iff' depends on axioms: [propext, Quot.sound]
+'TwoButton.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.two_button_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoButton.target_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transitive axiom allowlist passed for 174 project theorems.
+Excluded nonlogical declaration TwoButton.run._unsafe_rec
+Excluded nonlogical declaration _private.TwoButton.Upper.0.TwoButton.blocks._unsafe_rec
+Found 218 declarations to replay (174 theorems).
+Kernel replay against Std succeeded for 218 declarations (174 theorems).
+Excluded unsafe/partial compiler declarations: 2. Project axioms: 0.

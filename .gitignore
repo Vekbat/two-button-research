@@ -1,0 +1,9 @@
+.tools/
+lean/.lake/
+__pycache__/
+*.pyc
+.DS_Store
+
+tmp/
+*.zip
+output/pdf/build.*/
